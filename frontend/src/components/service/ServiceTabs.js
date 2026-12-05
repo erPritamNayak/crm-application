@@ -645,7 +645,6 @@ function FieldDetailsCard({ ctx, title = 'Service and product', description, typ
   const selectedWorkflows = workflowsForServiceTypes(form.service_types, meta);
   const repairPath = repairProductPath(selectedWorkflows, form.service_types);
   const savedRepairPath = repairProductPath(workflowsForServiceTypes(s.service_types, meta), s.service_types);
-  const leadRequired = s.customer_type === 'Existing' && config.require_lead_for_existing !== false;
   const supplyKey = JSON.stringify(detail.data?.supply || null);
 
   useEffect(() => {
@@ -843,13 +842,11 @@ function FieldDetailsCard({ ctx, title = 'Service and product', description, typ
           {!repairPath && s.customer_type === 'Existing' && (
             <div className="space-y-3">
               <div className="space-y-2">
-                <h4 className="text-sm font-semibold text-foreground">Lead{leadRequired && <span className="text-rose-600"> *</span>}</h4>
+                <h4 className="text-sm font-semibold text-foreground">Lead <span className="font-normal text-muted-foreground">(optional)</span></h4>
                 {!profile ? (
                   <p className="text-sm text-muted-foreground">Loading leads and products…</p>
                 ) : profile.leads.length === 0 ? (
-                  <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-                    No lead exists for this customer. Create the lead from the Leads screen first, then come back.
-                  </p>
+                  <p className="text-sm text-muted-foreground">This customer has no lead. You can continue without one.</p>
                 ) : (
                   <div className="max-h-40 space-y-1.5 overflow-y-auto">
                     {profile.leads.map((lead) => (

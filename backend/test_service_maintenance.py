@@ -161,12 +161,12 @@ def test_service_type_not_allowed_for_other_customer_type():
     assert any('not available for new' in e for e in errors)
 
 
-def test_existing_customer_must_pick_lead_and_product(db):
+def test_existing_customer_must_pick_a_product_but_not_a_lead(db):
     payload = {'customer_type': 'Existing', 'service_type': rules.ST_REPAIR, 'problem_category': 'Other',
                'problem_description': 'Something broke', 'contact_person': 'R', 'mobile': '9876543210',
                'site_address': 'Plot', 'customer_id': 'c1'}
     errors = rules.validate_create(payload)
-    assert any('lead' in e.lower() for e in errors)
+    assert not any('lead' in e.lower() for e in errors)
     assert any('product' in e.lower() for e in errors)
 
 
