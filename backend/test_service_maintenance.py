@@ -578,7 +578,24 @@ def test_no_site_visit_goes_straight_to_mom_then_installation_steps(db):
         'product_name': 'RO Plant', 'product_model': 'RO-500', 'quantity': 1, 'planned_date': '2026-12-20',
     }, COORD_USER, COORD)
     assert svc.workflow == 'installation'
-    assert sm.progress_of(svc) == {'stage': 'Assign technician', 'step': 4, 'steps': 8, 'done': 3}
+    assert sm.progress_of(svc) == {'stage': 'Assign technician', 'step': 4, 'steps': 7, 'done': 3}
+
+
+def test_installation_without_stock_goes_vendor_costing_received_then_site(db):
+    svc = new_install(db)
+    assign(db, svc)
+    sm.update_section(db, svc, 'procurement', {'product_available': False}, COORD_USER, COORD)
+    assert sm.progress_of(svc)['stage'] == 'Vendor selected'
+    sm.update_section(db, svc, 'procurement', {'vendor_id': 'ven-1', 'vendor_name': 'Acme', 'quote_amount': 5000},
+                      COORD_USER, COORD)
+    assert sm.progress_of(svc)['stage'] == 'BOM & costing'
+    for key, stage in (('bom', 'Offer & revision'), ('offer_revision', 'Follow-up'), ('follow_up', 'Product received')):
+        sm.update_section(db, svc, 'pipeline', {key: {'saved': True}}, COORD_USER, COORD)
+        assert sm.progress_of(svc)['stage'] == stage
+    sm.update_section(db, svc, 'procurement', {'product_received': True}, COORD_USER, COORD)
+    progress = sm.progress_of(svc)
+    assert progress['stage'] == 'Site visit / installation'
+    assert progress['steps'] == 12  # 3 call steps, assign, available, 5 vendor steps, site, resolve
 
 
 # --- status transitions --------------------------------------------------------

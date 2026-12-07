@@ -51,7 +51,7 @@ WORKFLOW_BY_SERVICE_TYPE = {
 
 # Sections of the per-request JSON document each workflow may write to.
 SECTIONS_BY_WORKFLOW = {
-    WF_INSTALL: ('inspection', 'execution', 'commissioning', 'procurement', 'comments'),
+    WF_INSTALL: ('inspection', 'execution', 'commissioning', 'procurement', 'comments', 'pipeline'),
     WF_REPAIR: ('troubleshooting', 'work', 'final_test', 'comments', 'pipeline', 'supply'),
     WF_AMC: ('amc', 'comments'),
 }
