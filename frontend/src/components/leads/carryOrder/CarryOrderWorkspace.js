@@ -456,7 +456,7 @@ export function CarryOrderWorkspace({
       'closed_won',
       { ...payload, pipeline_terminal_confirmed: true },
       'Won details saved',
-      'Won screen completed',
+      'Won screen completed. This lead is now on the Operations screen.',
     );
   };
 
