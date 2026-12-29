@@ -21,6 +21,7 @@ import {
   Target,
   CheckSquare,
   MapPin,
+  HardHat,
   HandCoins,
   Droplets,
   Eye,
@@ -43,7 +44,7 @@ import { cn } from '@/lib/utils';
 function ClearHeaderOnNavigate() {
   const location = useLocation();
   const { clearPageHeader } = usePageHeaderActions();
-
+ 
   useEffect(() => {
     clearPageHeader();
   }, [location.pathname, clearPageHeader]);
@@ -210,6 +211,7 @@ export const Layout = () => {
       label: 'CRM',
       items: [
         { icon: Target, label: 'Leads', path: '/leads', permission: 'leads' },
+        { icon: HardHat, label: 'Site Visit', path: '/site-visit', permission: 'site-visit' },
         { icon: BookOpen, label: 'Create Ledger', path: '/customers', permission: 'customers' },
         { icon: HandCoins, label: 'Outstanding', path: '/outstanding', permission: 'outstanding' },
         { icon: TrendingUp, label: 'Business Potential', path: '/business-potential', permission: 'business-potential' },

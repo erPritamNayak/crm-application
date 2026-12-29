@@ -31,6 +31,7 @@ import StockProductDetail from '@/pages/stock/ProductDetailPage';
 import { BusinessPotential } from '@/pages/BusinessPotential';
 import { BpoDesk } from '@/pages/BpoDesk';
 import { BpoSiteVisit } from '@/pages/BpoSiteVisit';
+import { SiteVisits } from '@/pages/SiteVisits';
 import { ServiceMaintenance } from '@/pages/ServiceMaintenance';
 import { ServiceRequestDetail } from '@/pages/ServiceRequestDetail';
 
@@ -170,6 +171,14 @@ function App() {
                   element={
                     <ProtectedRoute requiredPermission="bpo-site-visit">
                       <BpoSiteVisit />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/site-visit"
+                  element={
+                    <ProtectedRoute requiredPermission="site-visit">
+                      <SiteVisits />
                     </ProtectedRoute>
                   }
                 />
